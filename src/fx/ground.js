@@ -1,4 +1,4 @@
-import*as i from"three";import{POOL as b,WET as w}from"../lights.js?v=6e701a3f";export const G={line:0,hot:1,arc:2,circle:3,crack:4,acid:5,stain:6,dust:7,trail:8,lit:9};const k=`
+import*as i from"three";import{POOL as b,WET as w}from"../lights.js?v=a590f8fb";export const G={line:0,hot:1,arc:2,circle:3,crack:4,acid:5,stain:6,dust:7,trail:8,lit:9};const k=`
 attribute vec4 aP, aD, aC, aK; varying vec2 vU, vM, vW; varying vec4 vC, vK; varying vec2 vS;
 float gy(float z){ return -1.2 * clamp((z - 44.0) / 3.0, 0.0, 1.0); }
 void main(){ vU = position.xy * 2.0; vC = aC; vK = aK; vec2 l = position.xy * aD.zw, d = aD.xy; vM = l; vS = aD.zw * 0.5;
