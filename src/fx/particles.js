@@ -30,7 +30,7 @@ void main(){
   else if (vK.x < 4.5) { float n = texture2D(uN, vec2(vU.x * 0.3 + vK.z, vU.y * 0.25 - uT * 0.9 + vK.z * 3.0)).r; float w = r + (n - 0.45) * 1.5 + max(0.0, vU.y) * 0.25 + k * 0.7; a = 1.0 - smoothstep(0.35, 0.95, w); add = 0.4; c = mix(c, vec3(max(max(c.r, c.g), c.b)) * vec3(0.55, 1.0, 0.18), 1.0 - smoothstep(-0.2, 0.3, w)); a *= (1.0 - smoothstep(0.6, 1.0, k)) * (1.0 - smoothstep(0.8, 1.0, r)); }
   else if (vK.x < 5.5) { float e = (1.0 - smoothstep(0.86, 1.0, r)) * smoothstep(0.45, 0.9, r); a = (e + 0.18 * step(r, 0.9) + 1.0 - smoothstep(0.0, 0.25, length(vU - vec2(-0.35, 0.4)))) * smoothstep(0.0, 0.2, k) * step(k, 0.93); add = 0.4; }
   else if (vK.x < 6.5) { a = step(abs(vU.x) * 2.0 + vU.y * vU.y, 0.85) * (1.0 - smoothstep(0.85, 1.0, k)); c *= 0.75 + 0.5 * step(0.0, vU.x); }
-  else if (vK.x > 7.5 && vK.x < 8.5) { a = smoothstep(0.78, 0.90, r) * (1.0 - smoothstep(0.90, 1.0, r)) * (1.0 - k); add = 0.5; }
+  else if (vK.x > 7.5 && vK.x < 8.5) { a = smoothstep(0.80, 0.93, r) * (1.0 - smoothstep(0.93, 1.0, r)) * (1.0 - k) * (1.0 - k) * (0.35 + 0.65 * smoothstep(-0.9, 0.9, dot(vU, vec2(0.6, 0.8)))); add = 0.4; }      
   else { a = (1.0 - smoothstep(0.0, 1.0, abs(vU.x))) * (1.0 - smoothstep(0.0, 1.0, abs(vU.y))); add = 0.6; }
   a = min(a, 1.0) * vC.a; if (a < 0.004) discard; gl_FragColor = vec4(c, 1.0);
   #include <tonemapping_fragment>
