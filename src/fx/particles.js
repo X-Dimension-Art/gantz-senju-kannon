@@ -26,7 +26,7 @@ void main(){
     vec2 d = (viewMatrix * vec4(v, 0.0)).xy; float l = length(d); d = l > 0.05 ? d / l : vec2(0.0, 1.0);
     float st = aB.x > 6.5 ? 40.0 : aB.x > 2.0 ? (l > 0.05 ? 1.0 + min(l * 0.62, 5.5) : 0.62) : 1.0 + min(l * 0.9, 9.0); q2 = (d * position.y * st + vec2(d.y, -d.x) * position.x * (aB.x > 2.0 && aB.x < 5.0 ? 0.62 : 1.0)) * size;
   } else { float a = aB.y * 6.283 + age * (aB.y - 0.5) * (aB.x > 5.5 ? 7.0 : 1.2), c = cos(a), s = sin(a); if (aB.x > 3.5 && aB.x < 4.5) { c = 1.0; s = 0.0; } q2 = mat2(c, s, -s, c) * position.xy * size; if (aB.x > 3.5 && aB.x < 4.5) q2 = vec2(q2.x * 0.72, q2.y * 1.55 + 0.25 * size); }
-  if (down) { vec2 h = normalize(aV.xz + 1e-4), o = (h * position.y * (1.6 + 1.6 * aB.y) + vec2(h.y, -h.x) * position.x * 0.75) * min(size, 0.10) * 1.5; fl = (viewMatrix * vec4(o.x, 0.0, o.y, 0.0)).xyz; q2 = fl.xy; }
+  if (down) { vec2 h = normalize(aV.xz + 1e-4), o = (h * position.y * (0.95 + 0.6 * aB.y) + vec2(h.y, -h.x) * position.x * 0.95) * min(size, 0.10) * 1.5; fl = (viewMatrix * vec4(o.x, 0.0, o.y, 0.0)).xyz; q2 = fl.xy; }
   m.xy += q2; { vec4 km = viewMatrix * vec4(uKw.xyz, 1.0); vH = vec3((m.xy / -m.z - km.xy / -km.z) * -km.z, uKw.w * step(-m.z, -km.z + 0.6)); } if (down) vH = vec3(0.0, 0.0, 2.0); m.z += down ? fl.z + 0.03 : aB.x > 7.5 && aB.x < 9.5 ? fl.z : size * 0.3; gl_Position = projectionMatrix * m;
   if (aB.x > 1.5 && aB.x < 2.5) { vec4 n = projectionMatrix * vec4(m.xy, min(m.z + size, -0.2), 1.0); gl_Position.z = n.z / n.w * gl_Position.w; }      
 }`,U=`
