@@ -1,4 +1,4 @@
-import*as i from"three";import{POOL as b,WET as w}from"../lights.js?v=a590f8fb";export const G={line:0,hot:1,arc:2,circle:3,crack:4,acid:5,stain:6,dust:7,trail:8,lit:9};const k=`
+import*as i from"three";import{POOL as b,WET as w}from"../lights.js?v=57e72767";export const G={line:0,hot:1,arc:2,circle:3,crack:4,acid:5,stain:6,dust:7,trail:8,lit:9};const k=`
 attribute vec4 aP, aD, aC, aK; varying vec2 vU, vM, vW; varying vec4 vC, vK; varying vec2 vS;
 float gy(float z){ return -1.2 * clamp((z - 44.0) / 3.0, 0.0, 1.0); }
 void main(){ vU = position.xy * 2.0; vC = aC; vK = aK; vec2 l = position.xy * aD.zw, d = aD.xy; vM = l; vS = aD.zw * 0.5;
@@ -19,7 +19,7 @@ void main(){
     if (q > 1.5) o = burn(c, min(vS.x - abs(vM.x) - 0.06, vS.y - 0.06 - abs(vM.y)), k * 2.0 * vS.y - (vM.y + vS.y), k, g1, g2);      
     else { float w = abs(vM.x), bw = mix(vS.x * 0.94, 0.05, k * k); o = burn(c, bw - w, -9.0, k, g1, g2) * ends; o.rgb += vec3(2.6, 0.5, 0.2) * dn(0.0, 0.02 + fwidth(w), w) * (0.04 + 0.55 * k * k * k) * (0.4 + g2) * ends; }      
     if (o.r + o.a < 0.004) discard; gl_FragColor = o * vC.a; return; }
-  else if (kd < 1.5) { float n = N(vec2(vM.y * 0.3, sd)), w = abs(vU.x + (n - 0.5) * 0.30), e = 1.0 - k, h = e * e * (0.75 + 0.5 * n), ends = dn(0.94, 1.0, abs(vU.y)); vec3 t = mix(vec3(0.0), vec3(1.5, 0.09, 0.01), smoothstep(0.02, 0.30, h)); t = mix(t, vec3(3.2, 1.05, 0.18), smoothstep(0.25, 0.62, h)); t = mix(t, vec3(5.0, 4.0, 2.6), smoothstep(0.62, 1.0, h));      
+  else if (kd < 1.5) { float n = N(vec2(vM.y * 0.3, sd)), w = abs(vU.x + (n - 0.5) * 0.30), e = 1.0 - k, h = e * e * e * e * e * (0.75 + 0.5 * n), ends = dn(0.94, 1.0, abs(vU.y)); vec3 t = mix(vec3(0.0), vec3(1.5, 0.09, 0.01), smoothstep(0.02, 0.30, h)); t = mix(t, vec3(3.2, 1.05, 0.18), smoothstep(0.25, 0.62, h)); t = mix(t, vec3(5.0, 4.0, 2.6), smoothstep(0.62, 1.0, h));      
     gl_FragColor = vec4(t * (dn(0.10, 0.26, w) + exp(-w * 4.5) * 0.22 * h * dn(0.7, 1.0, w)), dn(0.16, 0.34, w) * 0.9 * dn(0.75, 1.0, k)) * ends * vC.a; return; }
   else if (kd < 3.5) { bool arc = kd < 2.5; float m = r * vS.x, d = 0.95 * vS.x - m, f = k * 0.95 * vS.x - m; if (arc && q < 3.1) d = min(d, (q - abs(an)) * m); vec4 o = burn(c, d, f, k, g1, g2) * (arc ? smoothstep(0.10, 0.22, r) : 1.0); if (r > 1.0 || arc && q < 3.1 && abs(an) > q + 0.25) discard; gl_FragColor = o * vC.a; return; }
   else if (kd < 4.5) { vec2 p = vU * (3.0 / max(0.22, pow(r, 0.42))) + sd * 37.0, ip = floor(p), fp = fract(p), id = ip; float d1 = 8.0, d2 = 8.0;      

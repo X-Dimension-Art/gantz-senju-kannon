@@ -1,6 +1,6 @@
 import*as e from"three";const o=`attribute vec3 aA, aB; attribute vec2 aW; varying vec2 vU; varying float vK; varying float vL;
 void main(){ vec3 d = aB - aA; vL = length(d); vK = aW.y; vU = vec2(position.x * 2.0, position.y + 0.5); vec3 p = aA + d * vU.y, s = normalize(cross(d, cameraPosition - p) + 1e-5); gl_Position = projectionMatrix * viewMatrix * vec4(p + s * position.x * aW.x, 1.0); }`,c=`uniform float uT; varying vec2 vU; varying float vK; varying float vL;
-void main(){ if (vK < 0.0) { float w0 = abs(vU.x), t = 1.0 - smoothstep(0.03, 0.07, w0), g0 = exp(-w0 * 9.0) * (1.0 - smoothstep(0.7, 1.0, w0)), p0 = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(vU.y * vL * 1.1 - uT * 26.0), 3.0), k0 = -vK * (1.15 - 0.55 * vU.y); vec3 c0 = vec3(0.95, 0.80, 0.74); float a0 = min(1.0, (t * 0.55 + g0 * 0.06) * p0 * k0); if (a0 < 0.004) discard; gl_FragColor = vec4(c0, 1.0);
+void main(){ if (vK < 0.0) { float w0 = abs(vU.x), t = 1.0 - smoothstep(0.03, 0.07, w0), g0 = exp(-w0 * 9.0) * (1.0 - smoothstep(0.7, 1.0, w0)), p0 = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(vU.y * vL * 1.1 - uT * 26.0), 3.0), k0 = -vK * 1.8 * pow(max(0.0, 1.0 - vU.y), 2.4); vec3 c0 = vec3(0.95, 0.80, 0.74); float a0 = min(1.0, (t * 0.55 + g0 * 0.06) * p0 * k0); if (a0 < 0.004) discard; gl_FragColor = vec4(c0, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   gl_FragColor = vec4(gl_FragColor.rgb * a0, a0 * 0.25); return; }
