@@ -1,10 +1,10 @@
-# 加藤、帰れ。 ・ KATO, GO HOME.
+# 最後の一人 ・ THE LAST ONE
 
 A temple yard at night. Everyone else is down, and the thousand-armed Kannon is still standing. You are Kato. Runs in the browser on computer and phone, no install.
 
 **[Play it →](https://x-dimension-art.github.io/gantz-senju-kannon/)**
 
-![加藤、帰れ。](preview.png)
+![最後の一人](preview.png)
 
 ## Controls
 

@@ -2,28 +2,28 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>加藤、帰れ。｜GANTZ ファンゲーム</title>
-<meta name="description" content="千手観音と戦えるのは、もう加藤だけ。Xガンで撃ち、Yガンで捕らえ、剣で斬れ。Play as Kato against the thousand-armed Kannon. Free in the browser, phone or computer."><meta property="og:type" content="website"><meta property="og:site_name" content="@X_DimensionNews"><meta property="og:title" content="加藤、帰れ。｜GANTZ ファンゲーム"><meta property="og:description" content="千手観音と戦えるのは、もう加藤だけ。Xガンで撃ち、Yガンで捕らえ、剣で斬れ。Play as Kato against the thousand-armed Kannon. Free in the browser, phone or computer."><meta property="og:url" content="https://x-dimension-art.github.io/gantz-senju-kannon/"><meta property="og:image" content="https://x-dimension-art.github.io/gantz-senju-kannon/preview.png?v=e127321c"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="黒いスーツの加藤と、金色の千手観音"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@X_DimensionNews"><meta name="twitter:title" content="加藤、帰れ。｜GANTZ ファンゲーム"><meta name="twitter:description" content="千手観音と戦えるのは、もう加藤だけ。Xガンで撃ち、Yガンで捕らえ、剣で斬れ。Play as Kato against the thousand-armed Kannon. Free in the browser, phone or computer."><meta name="twitter:image" content="https://x-dimension-art.github.io/gantz-senju-kannon/preview.png?v=e127321c"><link rel="canonical" href="https://x-dimension-art.github.io/gantz-senju-kannon/">
+<title>最後の一人｜GANTZ ファンゲーム</title>
+<meta name="description" content="千手観音と戦えるのは、もう加藤だけ。Xガンで撃ち、Yガンで捕らえ、剣で斬れ。Play as Kato against the thousand-armed Kannon. Free in the browser, phone or computer."><meta property="og:type" content="website"><meta property="og:site_name" content="@X_DimensionNews"><meta property="og:title" content="最後の一人｜GANTZ ファンゲーム"><meta property="og:description" content="千手観音と戦えるのは、もう加藤だけ。Xガンで撃ち、Yガンで捕らえ、剣で斬れ。Play as Kato against the thousand-armed Kannon. Free in the browser, phone or computer."><meta property="og:url" content="https://x-dimension-art.github.io/gantz-senju-kannon/"><meta property="og:image" content="https://x-dimension-art.github.io/gantz-senju-kannon/preview.png?v=012aac54"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="黒いスーツの加藤と、金色の千手観音"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@X_DimensionNews"><meta name="twitter:title" content="最後の一人｜GANTZ ファンゲーム"><meta name="twitter:description" content="千手観音と戦えるのは、もう加藤だけ。Xガンで撃ち、Yガンで捕らえ、剣で斬れ。Play as Kato against the thousand-armed Kannon. Free in the browser, phone or computer."><meta name="twitter:image" content="https://x-dimension-art.github.io/gantz-senju-kannon/preview.png?v=012aac54"><link rel="canonical" href="https://x-dimension-art.github.io/gantz-senju-kannon/">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#04060b">
 <link rel="icon" href="data:,">
-<link rel="preload" as="image" href="./assets/site/start.webp?v=e127321c" fetchpriority="high">
-<link rel="stylesheet" href="./style.css?v=e127321c">
+<link rel="preload" as="image" href="./assets/site/start.webp?v=012aac54" fetchpriority="high">
+<link rel="stylesheet" href="./style.css?v=012aac54">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
-<link rel="modulepreload" href="./src/main.js?v=e127321c">
+<link rel="modulepreload" href="./src/main.js?v=012aac54">
 </head>
 <body>
 <div id="stage">
 <canvas id="scene"></canvas>
 <canvas id="hud"></canvas>
 <div id="ui"></div>
-<div id="boot"><b>加藤、帰れ。</b><i></i><p>読み込み中 <span>0</span>%</p></div>
+<div id="boot"><b>最後の一人</b><i></i><p>読み込み中 <span>0</span>%</p></div>
 </div>
 <script>
 (() => {
   const d = document, r = d.documentElement, boot = d.getElementById('boot'), p = boot.querySelector('p'); let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('kannon.lang'); } catch { }
-  const ja = l === 'ja' || l !== 'en' && /^ja/.test(navigator.language || 'ja'); r.lang = ja ? 'ja' : 'en'; if (!ja) { boot.querySelector('b').textContent = 'KATO, GO HOME.'; p.firstChild.data = 'LOADING '; }
+  const ja = l === 'ja' || l !== 'en' && /^ja/.test(navigator.language || 'ja'); r.lang = ja ? 'ja' : 'en'; if (!ja) { boot.querySelector('b').textContent = 'THE LAST ONE'; p.firstChild.data = 'LOADING '; }
   const W = innerWidth, H = innerHeight;
   if (H > W && matchMedia('(pointer: coarse)').matches) { const s = d.getElementById('stage').style; r.classList.add('turned'); r.style.setProperty('--vw', H / 100 + 'px'); r.style.setProperty('--vh', W / 100 + 'px'); s.width = H + 'px'; s.height = W + 'px'; s.transform = `translateX(${W}px) rotate(90deg)`; }
   window.__boot = k => { boot.style.setProperty('--k', k); const n = p.querySelector('span'); if (n) n.textContent = Math.round(k * 100); };
@@ -32,6 +32,6 @@
   if (!g) window.__stop('このブラウザでは動きません（WebGL2が必要です）。SafariかChromeの最新版で開いてください。', 'This browser cannot run the game (it needs WebGL2). Please open it in a current Safari or Chrome.');
 })();
 </script>
-<script type="module">if (window.__gl) import('./src/main.js?v=e127321c').catch(e => { console.error(e); window.__stop('読み込めませんでした。通信を確認して、もう一度開いてください。', 'Could not load. Check the connection and open the page again.'); });</script>
+<script type="module">if (window.__gl) import('./src/main.js?v=012aac54').catch(e => { console.error(e); window.__stop('読み込めませんでした。通信を確認して、もう一度開いてください。', 'Could not load. Check the connection and open the page again.'); });</script>
 </body>
 </html>
