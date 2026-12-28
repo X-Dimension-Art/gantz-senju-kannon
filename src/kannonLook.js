@@ -33,7 +33,7 @@ totalEmissiveRadiance += vec3( 0.9, 0.12, 0.06 ) * uHot * 0.22 + vec3( 0.9, 3.6,
         #ifdef USE_AOMAP
         occ = mix( 0.05, 1.0, smoothstep( 0.38, 0.97, ambientOcclusion ) );
         #endif
-        ${i?"occ *= mix( 0.20, 1.0, smoothstep( 0.12, 0.62, length( vRestP.xy - vec2( 0.0, 1.98 ) ) ) );":""} occ *= mix( 0.42, 1.0, smoothstep( 0.0, 1.75, vWy - uBase ) );
+        ${i?"occ *= mix( 0.20, 1.0, smoothstep( 0.12, 0.62, length( vRestP.xy - vec2( 0.0, 1.98 ) ) ) );":""} occ *= mix( 0.55, 1.0, smoothstep( 0.0, 1.52, vWy - uBase ) );
         vec3 au = mix( vec3( 0.075, 0.030, 0.018 ), mix( vec3( 0.19, 0.120, 0.052 ), vec3( 0.70, 0.53, 0.285 ), rub ), leaf );
         vec3 st = vec3( 1.20, 0.94, 0.62 ) * key + vec3( 3.2, 2.65, 1.80 ) * glint * leaf + vec3( 0.22, 0.44, 0.80 ) * moon * ( 0.62 - 0.44 * uMelt * smoothstep( 0.55, 0.8, vMk.x ) ) * ( 1.0 - 0.45 * far ) + vec3( 0.10, 0.16, 0.25 ) * sky + vec3( 0.20, 0.12, 0.07 ) * low + vec3( 0.035, 0.035, 0.045 );
         vec3 gold = au * st * ( 0.35 + 0.65 * leaf ) * 0.62 * occ + au * vec3( 0.97, 0.84, 0.62 ) * ( nl * nl * nl * 0.62 + 0.030 ) * occ + vec3( 0.18, 0.36, 0.66 ) * pow( e, mix( 3.5, 2.6, far ) ) * mix( 0.20, 0.50, far ) * saturate( dot( normal, normalize( vec3( -0.8, 0.3, 0.0 ) + upV * 0.6 ) ) + 0.25 ) * ( 0.4 + 0.6 * occ );
