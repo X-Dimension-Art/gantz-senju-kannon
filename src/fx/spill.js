@@ -1,4 +1,4 @@
-import*as r from"three";import{LAMPS as i}from"../lights.js?v=e334b93b";const l=`
+import*as r from"three";import{LAMPS as i}from"../lights.js?v=bb669d36";const l=`
 varying vec3 vWorld;
 varying vec2 vQ;
 void main() {
